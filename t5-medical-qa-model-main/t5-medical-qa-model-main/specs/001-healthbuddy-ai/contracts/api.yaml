@@ -1,0 +1,583 @@
+openapi: 3.0.3
+info:
+  title: HealthBuddy AI API
+  description: |
+    Educational healthcare assistant API powered by T5 transformer model.
+    Provides health Q&A, symptom checking, general document summarization,
+    and English-Hindi translation.
+    
+    **⚠️ DISCLAIMER**: This is an educational project for demonstrating AI/ML capabilities.
+    NOT for real medical use. Always consult qualified healthcare professionals.
+  version: 1.0.0
+  contact:
+    name: HealthBuddy AI Team
+    email: project@example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: http://127.0.0.1:8000
+    description: Localhost alternative
+
+tags:
+  - name: chat
+    description: Health Q&A and conversational AI
+  - name: symptoms
+    description: Symptom severity checking
+  - name: documents
+    description: General-purpose document summarization
+  - name: translation
+    description: English-Hindi translation
+  - name: health
+    description: API health and diagnostics
+
+paths:
+  /health:
+    get:
+      tags:
+        - health
+      summary: Health check endpoint
+      description: Verify API is running and model is loaded
+      operationId: healthCheck
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  model_loaded:
+                    type: boolean
+                    example: true
+                  version:
+                    type: string
+                    example: "1.0.0"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2025-11-21T10:30:00Z"
+
+  /chat:
+    post:
+      tags:
+        - chat
+      summary: Submit health query
+      description: |
+        Submit a health-related question and receive AI-generated advice.
+        Supports conversation context for follow-up questions.
+        
+        **Input Format**: Natural language health question
+        **Output**: Health advice with medical disclaimer
+        **Model**: Flan-T5-Small fine-tuned on medical Q&A data
+      operationId: chatQuery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            examples:
+              symptom_query:
+                summary: Basic symptom question
+                value:
+                  message: "I have fever and headache for 2 days"
+                  language: "en"
+                  context: null
+              follow_up:
+                summary: Follow-up question with context
+                value:
+                  message: "Should I take medicine?"
+                  language: "en"
+                  context: "Previous: fever and headache discussion"
+              hindi_query:
+                summary: Hindi language query
+                value:
+                  message: "मुझे बुखार है"
+                  language: "hi"
+                  context: null
+      responses:
+        '200':
+          description: Successful response with health advice
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+              examples:
+                success_response:
+                  summary: Health advice response
+                  value:
+                    response: "Fever and headache for 2 days may indicate viral infection. Recommendations: Rest in quiet room, drink 2-3L water daily, take paracetamol 500mg if temperature >100°F. Monitor for worsening symptoms. ⚠️ This is AI advice, not diagnosis - consult healthcare professionals if symptoms persist >3 days."
+                    language: "en"
+                    timestamp: "2025-11-21T10:30:02Z"
+                    generation_time_ms: 1847
+                    confidence: 0.87
+        '400':
+          description: Invalid request (empty message, unsupported language)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Model inference failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /symptoms/check:
+    post:
+      tags:
+        - symptoms
+      summary: Check symptom severity
+      description: |
+        Analyze symptom combinations and determine severity level.
+        Returns classification (MILD/MODERATE/URGENT) with recommendations.
+        
+        **Severity Levels**:
+        - 🟢 MILD: Home care sufficient
+        - 🟡 MODERATE: Monitor, see doctor if worsens
+        - 🔴 URGENT: Immediate medical attention required
+      operationId: checkSymptoms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SymptomsRequest'
+            examples:
+              mild_case:
+                summary: Mild symptoms (common cold)
+                value:
+                  symptoms: ["Common cold", "Mild headache", "Fatigue"]
+                  duration_days: 2
+                  additional_notes: "Started after getting wet in rain"
+              urgent_case:
+                summary: Urgent symptoms (chest pain)
+                value:
+                  symptoms: ["Chest pain", "Breathing difficulty"]
+                  duration_days: 0
+                  additional_notes: "Sudden onset"
+      responses:
+        '200':
+          description: Severity assessment completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeverityResponse'
+              examples:
+                mild_response:
+                  summary: MILD severity result
+                  value:
+                    severity: "MILD"
+                    reasoning: "Common cold symptoms - typically resolve in 5-7 days with home care"
+                    recommendations:
+                      - "Rest and get adequate sleep (7-8 hours)"
+                      - "Drink warm fluids (ginger tea, warm water with honey)"
+                      - "Steam inhalation 2-3 times daily"
+                      - "Consult doctor if symptoms worsen or persist >7 days"
+                    emergency_flag: false
+                    emergency_contacts: null
+                    timestamp: "2025-11-21T10:36:00Z"
+                urgent_response:
+                  summary: URGENT severity result
+                  value:
+                    severity: "URGENT"
+                    reasoning: "Chest pain combined with breathing difficulty may indicate cardiac or respiratory emergency"
+                    recommendations:
+                      - "🚨 Call 102 (Ambulance) or 108 (Emergency) IMMEDIATELY"
+                      - "Do not drive yourself - wait for ambulance"
+                      - "Sit upright, loosen tight clothing"
+                      - "Have someone stay with you until help arrives"
+                    emergency_flag: true
+                    emergency_contacts: ["102", "108"]
+                    timestamp: "2025-11-21T10:36:00Z"
+        '400':
+          description: Invalid symptoms list (empty or too many)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /documents/summarize:
+    post:
+      tags:
+        - documents
+      summary: Summarize document
+      description: |
+        Extract key information and generate concise summaries from general documents.
+        
+        **Supported Format**: Plain text (.txt) only
+        **Max Size**: 5MB
+        **Use Cases**:
+        - Medical reports (lab results, prescriptions, discharge summaries)
+        - Business documents
+        - Research papers
+        - General text content
+      operationId: summarizeDocument
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentRequest'
+            examples:
+              blood_test:
+                summary: Blood test report
+                value:
+                  file_name: "blood_test_report.txt"
+                  file_content: "Patient Name: [REDACTED]\nTest Date: 2025-11-15\n\nComplete Blood Count (CBC):\nHemoglobin: 12.5 g/dL (Normal: 12-16)\nWBC: 8,500 cells/µL (Normal: 4,000-11,000)\n\nLipid Profile:\nTotal Cholesterol: 220 mg/dL (High)\nLDL: 145 mg/dL (High)\n\nRecommendations:\n- Start statin medication\n- Low-fat diet\n- 30 minutes exercise daily"
+      responses:
+        '200':
+          description: Document summary generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SummaryResponse'
+        '400':
+          description: Invalid file format or size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Summarization failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /translate:
+    post:
+      tags:
+        - translation
+      summary: Translate text
+      description: |
+        Translate text between English and Hindi.
+        Uses cached translations for common phrases (<10ms) or T5 model for new text (~500ms).
+        
+        **Supported Languages**: English (en), Hindi (hi)
+      operationId: translateText
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationRequest'
+            examples:
+              en_to_hi:
+                summary: English to Hindi
+                value:
+                  text: "I have a fever"
+                  source_language: "en"
+                  target_language: "hi"
+              hi_to_en:
+                summary: Hindi to English
+                value:
+                  text: "मुझे बुखार है"
+                  source_language: "hi"
+                  target_language: "en"
+      responses:
+        '200':
+          description: Translation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationResponse'
+        '400':
+          description: Unsupported language or invalid text
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          minLength: 3
+          maxLength: 2000
+          description: User's health question
+          example: "I have fever and headache for 2 days"
+        language:
+          type: string
+          enum: [en, hi]
+          default: en
+          description: Input/output language
+        context:
+          type: string
+          maxLength: 500
+          nullable: true
+          description: Previous conversation context for follow-up questions
+          example: "Previous discussion about fever symptoms"
+
+    ChatResponse:
+      type: object
+      required:
+        - response
+        - language
+        - timestamp
+      properties:
+        response:
+          type: string
+          description: AI-generated health advice with disclaimer
+          example: "Fever and headache may indicate viral infection. Rest, hydration, paracetamol if needed. ⚠️ Consult healthcare professionals."
+        language:
+          type: string
+          enum: [en, hi]
+          description: Response language
+        timestamp:
+          type: string
+          format: date-time
+          description: Response generation time
+        generation_time_ms:
+          type: integer
+          description: Model inference duration in milliseconds
+          example: 1847
+        confidence:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Model confidence score (0-1)
+          example: 0.87
+
+    SymptomsRequest:
+      type: object
+      required:
+        - symptoms
+      properties:
+        symptoms:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          maxItems: 10
+          description: List of selected symptoms
+          example: ["Fever", "Cough", "Headache"]
+        duration_days:
+          type: integer
+          minimum: 0
+          maximum: 365
+          nullable: true
+          description: How long symptoms have lasted
+          example: 2
+        additional_notes:
+          type: string
+          maxLength: 500
+          nullable: true
+          description: Additional symptom details
+          example: "Started after getting wet in rain"
+
+    SeverityResponse:
+      type: object
+      required:
+        - severity
+        - reasoning
+        - recommendations
+        - emergency_flag
+        - timestamp
+      properties:
+        severity:
+          type: string
+          enum: [MILD, MODERATE, URGENT]
+          description: Symptom severity classification
+        reasoning:
+          type: string
+          maxLength: 500
+          description: Why this severity was assigned
+          example: "Common cold symptoms - typically resolve in 5-7 days"
+        recommendations:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          maxItems: 5
+          description: Actionable health advice
+          example: ["Rest and sleep well", "Drink warm fluids", "Consult doctor if worsens"]
+        emergency_flag:
+          type: boolean
+          description: True if immediate medical attention required
+        emergency_contacts:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: Emergency phone numbers (only if urgent)
+          example: ["102", "108"]
+        timestamp:
+          type: string
+          format: date-time
+          description: Assessment time
+
+    DocumentRequest:
+      type: object
+      required:
+        - file_name
+        - file_content
+      properties:
+        file_name:
+          type: string
+          pattern: '^.*\.txt$'
+          description: Original file name (must be .txt)
+          example: "document.txt"
+        file_content:
+          type: string
+          maxLength: 50000
+          description: Text content of document to summarize
+          example: "Your document text content here..."
+
+    SummaryResponse:
+      type: object
+      required:
+        - key_findings
+        - summary_text
+        - timestamp
+      properties:
+        key_findings:
+          type: array
+          items:
+            type: object
+            properties:
+              test_name:
+                type: string
+                example: "Total Cholesterol"
+              value:
+                type: string
+                example: "220 mg/dL"
+              reference_range:
+                type: string
+                example: "<200 mg/dL"
+              interpretation:
+                type: string
+                enum: [Normal, High, Low, Critical]
+          description: Important medical measurements
+        medications:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: "Atorvastatin"
+              dosage:
+                type: string
+                example: "10mg"
+              frequency:
+                type: string
+                example: "Once daily"
+              duration:
+                type: string
+                nullable: true
+                example: "3 months"
+          nullable: true
+          description: Prescribed medications
+        recommendations:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: Doctor's lifestyle instructions
+          example: ["Low-fat diet", "30 min exercise daily", "Recheck after 3 months"]
+        summary_text:
+          type: string
+          maxLength: 1000
+          description: Plain text summary of document
+          example: "Blood test shows elevated cholesterol. Doctor prescribed medication and lifestyle changes."
+        timestamp:
+          type: string
+          format: date-time
+        confidence:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          nullable: true
+          description: Model confidence (0-1)
+
+    TranslationRequest:
+      type: object
+      required:
+        - text
+        - source_language
+        - target_language
+      properties:
+        text:
+          type: string
+          maxLength: 2000
+          description: Text to translate
+          example: "I have a fever"
+        source_language:
+          type: string
+          enum: [en, hi]
+          description: Input language
+        target_language:
+          type: string
+          enum: [en, hi]
+          description: Output language
+
+    TranslationResponse:
+      type: object
+      required:
+        - translated_text
+        - translation_method
+        - timestamp
+      properties:
+        translated_text:
+          type: string
+          description: Translated result
+          example: "मुझे बुखार है"
+        translation_method:
+          type: string
+          enum: [cache, model]
+          description: How translation was done (cache=fast, model=slower)
+        duration_ms:
+          type: integer
+          nullable: true
+          description: Translation processing time
+          example: 487
+        timestamp:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+        - timestamp
+      properties:
+        error:
+          type: string
+          description: Error type
+          example: "ValidationError"
+        message:
+          type: string
+          description: Human-readable error description
+          example: "Message cannot be empty"
+        details:
+          type: object
+          nullable: true
+          description: Additional error context
+        timestamp:
+          type: string
+          format: date-time
+
+  securitySchemes: {}
+
+security: []
+
+externalDocs:
+  description: Project README and Documentation
+  url: https://github.com/yourrepo/healthbuddy-ai

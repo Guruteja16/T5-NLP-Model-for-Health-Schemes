@@ -1,0 +1,64 @@
+PATIENT MEDICAL REPORT
+Patient Name: [REDACTED FOR PRIVACY]
+Test Date: 2025-11-15
+Report ID: LAB-2025-11543
+
+COMPLETE BLOOD COUNT (CBC)
+================================
+Hemoglobin: 12.5 g/dL (Normal: 12-16 g/dL)
+White Blood Cells (WBC): 8,500 cells/µL (Normal: 4,000-11,000 cells/µL)
+Platelet Count: 250,000 /µL (Normal: 150,000-400,000 /µL)
+Red Blood Cells (RBC): 4.8 million cells/µL (Normal: 4.5-5.5 million cells/µL)
+
+LIPID PROFILE
+================================
+Total Cholesterol: 220 mg/dL (High - Desirable: <200 mg/dL)
+LDL Cholesterol: 145 mg/dL (High - Optimal: <100 mg/dL)
+HDL Cholesterol: 48 mg/dL (Low - Optimal: >60 mg/dL)
+Triglycerides: 180 mg/dL (Borderline High - Normal: <150 mg/dL)
+
+BLOOD GLUCOSE
+================================
+Fasting Blood Sugar: 105 mg/dL (Normal: 70-100 mg/dL) - Slightly elevated
+
+KIDNEY FUNCTION
+================================
+Creatinine: 1.0 mg/dL (Normal: 0.7-1.3 mg/dL)
+Blood Urea Nitrogen (BUN): 18 mg/dL (Normal: 7-20 mg/dL)
+
+LIVER FUNCTION
+================================
+SGPT (ALT): 32 U/L (Normal: 7-56 U/L)
+SGOT (AST): 28 U/L (Normal: 10-40 U/L)
+
+DOCTOR'S ASSESSMENT
+================================
+Blood count is within normal limits. However, lipid profile shows elevated cholesterol 
+and triglycerides, indicating increased cardiovascular risk. HDL (good cholesterol) 
+is below optimal level.
+
+PRESCRIBED MEDICATIONS
+================================
+- Atorvastatin 10mg once daily (statin for cholesterol management)
+- Aspirin 75mg once daily (cardiovascular protection)
+
+DOCTOR'S RECOMMENDATIONS
+================================
+- Follow a low-fat diet and significantly reduce saturated fat intake
+- Increase consumption of omega-3 fatty acids (fish, nuts, flaxseeds)
+- Exercise at least 30 minutes daily (brisk walking, jogging, or cycling)
+- Lose 5-10 pounds if overweight to improve lipid profile
+- Avoid smoking and limit alcohol consumption
+- Recheck lipid panel after 3 months to assess medication effectiveness
+- Monitor blood pressure regularly (target: <120/80 mmHg)
+- Consider consulting a dietitian for personalized meal planning
+
+FOLLOW-UP
+================================
+Repeat lipid panel and liver function tests after 3 months of statin therapy.
+Continue monitoring fasting blood sugar - if remains elevated, consider glucose 
+tolerance test.
+
+NOTE: This report is for educational purposes only and does not constitute 
+actual medical advice. Always consult qualified healthcare professionals for 
+diagnosis and treatment.

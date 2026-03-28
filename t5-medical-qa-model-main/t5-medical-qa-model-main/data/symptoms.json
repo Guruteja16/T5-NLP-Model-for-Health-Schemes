@@ -1,0 +1,354 @@
+{
+  "symptom_categories": {
+    "mild": [
+      {
+        "name": "Common cold",
+        "keywords": ["runny nose", "sneezing", "mild cough", "stuffy nose", "nasal congestion"]
+      },
+      {
+        "name": "Mild headache",
+        "keywords": ["headache", "head pain", "mild head discomfort", "slight headache"]
+      },
+      {
+        "name": "Fatigue",
+        "keywords": ["tired", "weak", "low energy", "exhausted", "sleepy", "drowsy"]
+      },
+      {
+        "name": "Nausea",
+        "keywords": ["nausea", "feeling sick", "queasy", "upset stomach"]
+      },
+      {
+        "name": "Minor skin rash",
+        "keywords": ["mild rash", "minor skin irritation", "itchy skin", "dry skin"]
+      },
+      {
+        "name": "Eye irritation",
+        "keywords": ["dry eyes", "itchy eyes", "watery eyes", "mild eye redness"]
+      },
+      {
+        "name": "Mild indigestion",
+        "keywords": ["bloating", "gas", "mild stomach discomfort", "burping"]
+      },
+      {
+        "name": "Sneezing",
+        "keywords": ["sneezing", "frequent sneezes", "allergic sneezing"]
+      },
+      {
+        "name": "Hoarseness",
+        "keywords": ["hoarse voice", "voice changes", "scratchy throat"]
+      },
+      {
+        "name": "Mild muscle stiffness",
+        "keywords": ["stiff muscles", "minor muscle tightness", "slight soreness"]
+      },
+      {
+        "name": "Dry mouth",
+        "keywords": ["dry mouth", "thirst", "mouth dryness"]
+      },
+      {
+        "name": "Mild dizziness",
+        "keywords": ["slight dizziness", "light dizzy feeling", "minor vertigo"]
+      },
+      {
+        "name": "Minor cuts and bruises",
+        "keywords": ["small cut", "minor bruise", "scratch", "scrape"]
+      },
+      {
+        "name": "Mild constipation",
+        "keywords": ["constipation", "irregular bowel movement", "difficulty passing stool"]
+      },
+      {
+        "name": "Slight fever (below 100°F)",
+        "keywords": ["low grade fever", "slight temperature", "mild warmth"]
+      },
+      {
+        "name": "Mild anxiety",
+        "keywords": ["nervousness", "mild worry", "slight anxiety", "restlessness"]
+      },
+      {
+        "name": "Sleep difficulty",
+        "keywords": ["trouble sleeping", "insomnia", "difficulty falling asleep"]
+      },
+      {
+        "name": "Hiccups",
+        "keywords": ["hiccups", "persistent hiccups"]
+      }
+    ],
+    "moderate": [
+      {
+        "name": "Fever (100-103°F)",
+        "keywords": ["fever", "high temperature", "100°F", "101°F", "102°F", "103°F"],
+        "threshold": 100
+      },
+      {
+        "name": "Persistent cough",
+        "keywords": ["cough", "coughing", "dry cough", "productive cough", "hacking cough"]
+      },
+      {
+        "name": "Body ache",
+        "keywords": ["body pain", "muscle ache", "joint pain", "aching muscles", "soreness"]
+      },
+      {
+        "name": "Sore throat",
+        "keywords": ["throat pain", "difficulty swallowing", "painful swallowing", "throat irritation"]
+      },
+      {
+        "name": "Moderate headache",
+        "keywords": ["persistent headache", "throbbing headache", "moderate head pain"]
+      },
+      {
+        "name": "Diarrhea",
+        "keywords": ["diarrhea", "loose stools", "frequent bowel movements", "watery stool"]
+      },
+      {
+        "name": "Vomiting",
+        "keywords": ["vomiting", "throwing up", "nausea with vomiting", "puking"]
+      },
+      {
+        "name": "Chills",
+        "keywords": ["chills", "shivering", "cold sweats", "shaking"]
+      },
+      {
+        "name": "Persistent fatigue",
+        "keywords": ["extreme tiredness", "chronic fatigue", "exhaustion lasting days"]
+      },
+      {
+        "name": "Back pain",
+        "keywords": ["back pain", "lower back pain", "upper back pain", "backache"]
+      },
+      {
+        "name": "Ear pain",
+        "keywords": ["ear pain", "earache", "ear infection", "throbbing ear"]
+      },
+      {
+        "name": "Toothache",
+        "keywords": ["tooth pain", "toothache", "dental pain", "gum pain"]
+      },
+      {
+        "name": "Abdominal pain",
+        "keywords": ["stomach pain", "abdominal cramps", "belly ache", "stomach cramps"]
+      },
+      {
+        "name": "Wheezing",
+        "keywords": ["wheezing", "whistling sound when breathing", "tight chest"]
+      },
+      {
+        "name": "Skin infection",
+        "keywords": ["infected cut", "pus", "red swollen skin", "skin infection"]
+      },
+      {
+        "name": "Frequent urination",
+        "keywords": ["urinating frequently", "increased urination", "urinary urgency"]
+      },
+      {
+        "name": "Night sweats",
+        "keywords": ["night sweats", "sweating at night", "excessive nighttime sweating"]
+      },
+      {
+        "name": "Joint swelling",
+        "keywords": ["swollen joints", "joint inflammation", "puffy joints"]
+      },
+      {
+        "name": "Moderate dizziness",
+        "keywords": ["dizziness", "vertigo", "spinning sensation", "balance issues"]
+      },
+      {
+        "name": "Persistent insomnia",
+        "keywords": ["chronic insomnia", "unable to sleep for days", "severe sleep problems"]
+      },
+      {
+        "name": "Rash with fever",
+        "keywords": ["rash with fever", "skin rash and temperature", "fever rash"]
+      },
+      {
+        "name": "Difficulty breathing (mild)",
+        "keywords": ["slight breathlessness", "mild shortness of breath", "breathing discomfort"]
+      },
+      {
+        "name": "Chest discomfort",
+        "keywords": ["chest tightness", "chest heaviness", "uncomfortable chest feeling"]
+      },
+      {
+        "name": "Swollen lymph nodes",
+        "keywords": ["swollen glands", "lymph node enlargement", "tender lymph nodes"]
+      }
+    ],
+    "urgent": [
+      {
+        "name": "Chest pain",
+        "keywords": ["chest pain", "chest pressure", "heart pain", "crushing chest pain", "chest tightness severe"]
+      },
+      {
+        "name": "Severe breathing difficulty",
+        "keywords": ["can't breathe", "shortness of breath severe", "breathing problem", "gasping for air", "respiratory distress"]
+      },
+      {
+        "name": "Severe bleeding",
+        "keywords": ["heavy bleeding", "blood loss", "hemorrhage", "uncontrolled bleeding", "profuse bleeding"]
+      },
+      {
+        "name": "Loss of consciousness",
+        "keywords": ["fainted", "unconscious", "collapsed", "blacked out", "passed out"]
+      },
+      {
+        "name": "Severe head injury",
+        "keywords": ["head trauma", "head injury", "skull fracture", "concussion", "hit head hard"]
+      },
+      {
+        "name": "Seizure",
+        "keywords": ["seizure", "convulsions", "fitting", "epileptic attack"]
+      },
+      {
+        "name": "Stroke symptoms",
+        "keywords": ["stroke", "paralysis", "face drooping", "arm weakness", "speech difficulty", "slurred speech"]
+      },
+      {
+        "name": "Severe allergic reaction",
+        "keywords": ["anaphylaxis", "swollen face", "swollen tongue", "throat closing", "severe allergic reaction"]
+      },
+      {
+        "name": "Severe burn",
+        "keywords": ["severe burn", "large burn", "third degree burn", "burn injury"]
+      },
+      {
+        "name": "Poisoning",
+        "keywords": ["poisoning", "ingested poison", "toxic substance", "overdose"]
+      },
+      {
+        "name": "Suicidal thoughts",
+        "keywords": ["suicide", "suicidal thoughts", "want to die", "harm myself", "end my life"]
+      },
+      {
+        "name": "Severe abdominal pain",
+        "keywords": ["severe stomach pain", "acute abdominal pain", "severe belly pain", "stabbing abdominal pain"]
+      },
+      {
+        "name": "High fever (above 104°F)",
+        "keywords": ["very high fever", "104°F", "105°F", "dangerous fever", "fever above 104"]
+      },
+      {
+        "name": "Sudden vision loss",
+        "keywords": ["can't see", "vision loss", "blind", "sudden blindness", "lost sight"]
+      },
+      {
+        "name": "Sudden hearing loss",
+        "keywords": ["can't hear", "hearing loss", "deaf", "sudden deafness"]
+      },
+      {
+        "name": "Broken bone",
+        "keywords": ["broken bone", "fracture", "bone sticking out", "deformed limb"]
+      },
+      {
+        "name": "Severe vomiting",
+        "keywords": ["vomiting blood", "blood in vomit", "severe persistent vomiting", "can't stop vomiting"]
+      },
+      {
+        "name": "Blood in stool",
+        "keywords": ["blood in stool", "bloody stool", "black tarry stool", "rectal bleeding"]
+      },
+      {
+        "name": "Pregnancy complications",
+        "keywords": ["pregnancy bleeding", "severe pregnancy pain", "labor pains", "water broke"]
+      }
+    ]
+  },
+  "emergency_keywords": [
+    "suicide",
+    "suicidal thoughts",
+    "want to die",
+    "kill myself",
+    "end my life",
+    "harm myself",
+    "chest pain",
+    "heart attack",
+    "can't breathe",
+    "choking",
+    "severe bleeding",
+    "heavy blood loss",
+    "unconscious",
+    "collapsed",
+    "fainted",
+    "seizure",
+    "convulsions",
+    "stroke",
+    "paralysis",
+    "face drooping",
+    "severe burn",
+    "poisoning",
+    "overdose",
+    "anaphylaxis",
+    "throat closing",
+    "can't see",
+    "sudden blindness",
+    "broken bone",
+    "fracture",
+    "vomiting blood",
+    "blood in vomit",
+    "blood in stool",
+    "pregnancy bleeding",
+    "severe abdominal pain",
+    "head trauma",
+    "skull fracture"
+  ],
+  "severity_recommendations": {
+    "mild": {
+      "icon": "🟢",
+      "label": "MILD",
+      "message": "Common symptoms that can usually be managed at home with rest and over-the-counter remedies.",
+      "general_advice": [
+        "Get adequate rest (7-8 hours of sleep)",
+        "Stay hydrated (drink 2-3 liters of water daily)",
+        "Eat nutritious meals with fruits and vegetables",
+        "Use over-the-counter medications if needed (follow package instructions)",
+        "Monitor symptoms - if they persist beyond 5-7 days, consult a doctor"
+      ],
+      "when_to_escalate": "If symptoms worsen, last more than a week, or you develop new concerning symptoms, consult a healthcare provider."
+    },
+    "moderate": {
+      "icon": "🟡",
+      "label": "MODERATE",
+      "message": "Symptoms that require attention and may need medical consultation if they persist or worsen.",
+      "general_advice": [
+        "Rest and avoid strenuous activities",
+        "Monitor symptoms closely for 24-48 hours",
+        "Take prescribed or recommended medications as directed",
+        "Drink plenty of fluids to stay hydrated",
+        "Keep track of body temperature if fever is present",
+        "Consult a doctor if symptoms persist beyond 2-3 days or worsen"
+      ],
+      "when_to_escalate": "Seek immediate medical attention if symptoms become severe, you develop high fever (>103°F), or experience difficulty breathing or chest pain."
+    },
+    "urgent": {
+      "icon": "🔴",
+      "label": "URGENT",
+      "message": "MEDICAL EMERGENCY - Immediate medical attention required. Do not delay.",
+      "general_advice": [
+        "🚨 CALL 102 (Ambulance) or 108 (Emergency Services) IMMEDIATELY",
+        "Do NOT attempt to drive yourself - wait for ambulance",
+        "If conscious, sit or lie down in a comfortable position",
+        "Have someone stay with you until help arrives",
+        "If alone, unlock door for emergency responders",
+        "Keep phone nearby to communicate with emergency services"
+      ],
+      "emergency_contacts": {
+        "ambulance": "102",
+        "emergency_services": "108",
+        "police": "100",
+        "women_helpline": "1091",
+        "national_health_helpline": "104"
+      },
+      "when_to_call": "Call immediately - these conditions can be life-threatening and require urgent professional medical intervention."
+    }
+  },
+  "disclaimer": "⚠️ This symptom checker is an AI-based educational tool, not a substitute for professional medical diagnosis. Always consult qualified healthcare professionals for medical advice, diagnosis, or treatment. In case of medical emergencies, call 102/108 immediately.",
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2025-11-21",
+    "total_symptoms": 61,
+    "mild_count": 18,
+    "moderate_count": 24,
+    "urgent_count": 19,
+    "emergency_keywords_count": 36,
+    "description": "Comprehensive symptom severity classification system for HealthBuddy AI educational healthcare assistant"
+  }
+}

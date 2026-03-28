@@ -1,0 +1,46 @@
+# ML/AI Framework
+# Note: For Python 3.12+, use requirements-colab.txt or ensure numpy>=2.0 and pandas>=2.2
+# SECURITY: Updated to fix CVE-2024-11392 (transformers) and CVE-2025-32434 (torch)
+transformers>=4.48.0
+torch>=2.6.0
+sentencepiece>=0.1.99
+accelerate>=0.25.0
+
+# Notebook Dependencies (used in training.ipynb)
+evaluate>=0.4.0
+tqdm>=4.66.0
+rich>=13.7.0
+ijson>=3.2.0
+sacrebleu>=2.4.0
+
+# Backend
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+python-multipart>=0.0.6
+aiofiles>=23.2.1
+slowapi>=0.1.9
+
+# Data Processing
+# Note: pandas 2.1.x requires numpy<2.0 | pandas 2.2+ requires numpy>=2.0
+pandas>=2.1.3,<2.2.0
+numpy>=1.26.2,<2.0
+kaggle>=1.5.16
+datasets>=2.14.0
+
+# HuggingFace Hub (pinned to avoid breaking changes in 1.0)
+huggingface-hub>=0.20.0,<1.0
+
+# Testing
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+pytest-cov>=4.1.0
+httpx>=0.25.1
+
+# Evaluation
+rouge-score>=0.1.2
+nltk>=3.8.1
+
+# Utilities
+python-dotenv>=1.0.0
+psutil>=5.9.0
